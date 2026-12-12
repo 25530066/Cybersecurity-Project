@@ -1,0 +1,21 @@
+1. Problem project solves
+
+The problem we wanted to solve was not simply how to make Suricata generate more alerts. Instead, we wanted to find out where a signature-based IDS fails when facing real DDoS traffic, and how serious the failure is. In the preliminary replay, 90.4% of the 37,909 alerts were caused by checksum errors and Layer 2 noise, leaving only 276 alerts worth analysing. Without removing this noise first, any false positive rate would be misleading. In addition, ET Open showed almost no response to the HTTP flood, because the attack requests were themselves valid HTTP requests; only their frequency was abnormal. We therefore built a reproducible workflow covering pcap replay, noise correction, custom threshold rules and per-slice statistics, so that “the engine failed to detect the attack” and “our measurement method was flawed” could be clearly distinguished.
+
+2. Advantages and limitations
+
+We could work directly with the original pcap files, and every alert could be traced back to its packet and matching rule. This provided a high level of interpretability and did not depend on the distribution of a training set. At the same time, Suricata together with ET Open is free of charge, its rules are transparent, and offline replay does not affect the real network.
+
+However, the dataset was collected in 2019 and contains collection defects such as checksum offload and truncated files. In addition, as AI technology develops rapidly, new attack methods are emerging faster than signature updates, so signature-based systems may find it increasingly difficult to keep up with newly developed attacks.
+
+3. Next plan and my responsibilities
+
+In the next semester, I will fix the flow memcap setting and the isolation mechanism for truncated files, and ensure that `summary.csv` contains one row for each slice and that every failure can be traced. I will also continue to be responsible for environment setup, Suricata rule updates, batch replay through `run.sh`, collection of logs and `summary.csv`, and the analysis of checksum and Layer 2 noise.
+
+4. Personal reflection
+
+I learned not to assume that a tool is broken as soon as it produces zero alerts. Instead, I had to investigate the problem layer by layer, including the rules, HOME_NET, the tracking key, and possible problems with the capture itself. I also gained practical experience in analysing Suricata logs.
+
+There were many difficulties. Noise accounted for about 90% of the alerts, batch runs sometimes stopped halfway, and the flow table queue overflowed. On one occasion, the computer lost power accidentally and the whole run had to be repeated. However, I did not give up; I debugged the problem and ran the process again.
+
+In terms of teamwork, because I managed the data and exported the figures needed by other members, my work formed the foundation of their analysis. I not only had to provide correct data to my teammates, but also verify afterwards that the data used by different members were consistent.
