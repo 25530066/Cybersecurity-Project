@@ -1,0 +1,17 @@
+1. Problem project solves
+
+Our project is about DDoS attacks. In a DDoS attack, many computers send many requests to one server at the same time. The server is too busy, so normal users cannot use it. Suricata is a free tool that can find many attacks, but a flood attack is made of normal HTTP requests. Each request looks normal; only the number of requests in a short time is strange. Suricata alone cannot catch this kind of attack. Our project uses a rate rule to find this traffic and send an alert, and we also work on reducing false alarms.
+
+2. Advantages and limitations
+
+Compared with other tools, our project is built on Suricata, so we can use its rules and add our own rate rules. For example, we can set a rule like "more than twenty requests in five seconds". When the rule fires, we can explain why it fired, so the alert is easy to check. Our tools are also free, so small companies can use them.
+However, our project has limits. The test data is old and was made in a lab, so it may not match a real network. Our rule uses a fixed number, so a busy website may cause a false alarm. Our system only sends alerts; it does not block the attacker. It only improves flood detection, and it cannot read encrypted traffic.
+
+3. Next plan and my responsibilities
+
+Next semester, the team will finish the rule tuning, test all 2,507 pcap files, and compare Suricata with machine learning. For my part, I will continue to give technical support and help with the presentation slides. This semester I also helped to prepare the speech script. Next semester I will keep the slides and the script clear and correct for the final report. I want to learn more about Suricata rules and the test steps, so I can help with the testing too.
+
+4. Personal reflection
+
+This project was my first time working with a network security tool, so some parts were difficult for me at the beginning. I had to read the report more slowly than my teammates. They helped me understand the technical ideas, and they also let me help with the work I could do well. I made and checked the slides and wrote the presentation script, and I learned how to explain a technical project in simple English.
+I learned how a DDoS attack works, why false alarms are a problem, and how important clear communication is in a team. We have a good base for the first semester, and we still have work to do.
