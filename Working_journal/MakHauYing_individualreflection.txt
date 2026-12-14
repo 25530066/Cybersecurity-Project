@@ -1,0 +1,14 @@
+Student Name: Mak Hau Ying
+Student id: 25531634
+
+1. What problem the project solves - restated in your own words, not copied from the proposal;
+Answer: This project solves the issue of being unable to detect abnormal HTTP attacks when monitoring traffic.
+
+2. What advantages it has compared with others - against existing tools or similar solutions, where yours is stronger, and honestly where it is weaker;
+Answer: Compared to other tools, his advantage is that it can monitor abnormal numbers of http attacks, which is more effective than suricata, but this project is only designed for monitoring abnormal numbers of http attacks.
+
+3. What you plan to do next - the development plan for next semester and your personal focus in it;
+Answer: We plan to truly optimise suricata so that it can monitor abnormal numbers of http attacks and eliminate 90% of false positives.
+
+4. Your overall thoughts on doing this project - at a personal level: gains, difficulties, teamwork and how your skills developed.
+Answer: I think that in this project, I can learn how to distinguish between false alerts and truly useful warnings, and I can also learn how to optimize existing tools.
